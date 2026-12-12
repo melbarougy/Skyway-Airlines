@@ -2,13 +2,15 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#005c3d">
     <title>سكاي واي إيرلاينز | SkyWay Airlines - المنصة الرسمية المتكاملة</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         :root {
+            --maxw: 1240px;
             --header-green-start: #005c3d;
             --header-green-end: #007c53;
             --primary-dark: #003d28;
@@ -62,6 +64,8 @@
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        img, svg, video { max-width: 100%; height: auto; }
         body { background-color: var(--bg-color); color: var(--text-main); overflow-x: hidden; display: flex; flex-direction: column; min-height: 100vh; transition: background-color 0.3s, color 0.3s; }
 
         /* شريط بث الطوارئ وتنبيهات العمليات الحية */
@@ -115,6 +119,7 @@
             font-weight: 900; font-size: 21px; color: var(--gold-bright);
             cursor: pointer; text-shadow: 0 2px 4px rgba(0,0,0,0.25);
         }
+        .logo-area { white-space: nowrap; }
         .logo-area i { color: var(--accent-gold); font-size: 24px; }
 
         .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
@@ -200,7 +205,7 @@
 
         /* قسم الهيرو الديناميكي */
         .hero-section {
-            position: relative; height: 340px; background-size: cover; background-position: center;
+            position: relative; min-height: 340px; background-size: cover; background-position: center;
             transition: background-image 0.8s ease-in-out; display: flex; flex-direction: column;
             justify-content: flex-end; padding: 40px 5% 82px 5%;
         }
@@ -209,11 +214,11 @@
             background: linear-gradient(180deg, rgba(0, 45, 28, 0.25) 0%, rgba(0, 58, 37, 0.92) 100%); z-index: 1;
         }
         .hero-title-area {
-            position: relative; z-index: 2; color: var(--white); max-width: 1240px;
+            position: relative; z-index: 2; color: var(--white); max-width: var(--maxw);
             margin: 0 auto; width: 100%; display: flex; justify-content: space-between;
             align-items: flex-end; flex-wrap: wrap; gap: 15px;
         }
-        .hero-title-area h1 { font-size: 35px; font-weight: 900; color: var(--gold-bright); line-height: 1.2; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .hero-title-area h1 { font-size: clamp(22px, 4.2vw, 35px); font-weight: 900; color: var(--gold-bright); line-height: 1.2; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
         .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; }
         .hero-badge {
             background: rgba(0, 70, 46, 0.7); backdrop-filter: blur(6px);
@@ -222,7 +227,7 @@
         }
 
         /* الحاوية وصندوق الحجز العائم */
-        .container { max-width: 1240px; width: 100%; margin: 0 auto 60px auto; padding: 0 18px; flex: 1; }
+        .container { max-width: var(--maxw); width: 100%; margin: 0 auto 60px auto; padding: 0 clamp(10px, 2.5vw, 18px); flex: 1; }
 
         .booking-widget {
             background: var(--card-bg); border-radius: 16px;
@@ -323,7 +328,7 @@
 
         /* بطاقات الأقسام */
         .section-card {
-            background: var(--card-bg); border-radius: 14px; padding: 24px;
+            background: var(--card-bg); border-radius: 14px; padding: clamp(12px, 2.5vw, 24px);
             box-shadow: 0 4px 20px rgba(0,0,0,0.05); margin-bottom: 30px;
             display: none; border: 1px solid var(--border-color);
         }
@@ -333,7 +338,7 @@
             border-bottom: 2px solid var(--border-color); padding-bottom: 12px;
             margin-bottom: 18px; flex-wrap: wrap; gap: 10px;
         }
-        .section-heading { font-size: 18.5px; font-weight: 900; color: var(--primary-green); display: flex; align-items: center; gap: 8px; }
+        .section-heading { font-size: clamp(15px, 2.2vw, 18.5px); font-weight: 900; color: var(--primary-green); display: flex; align-items: center; gap: 8px; }
 
         .legend-bar {
             display: flex; gap: 12px; flex-wrap: wrap; background: var(--surface-muted);
@@ -343,7 +348,7 @@
         .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
 
         /* شبكة الرحلات ومجسم الطائرة */
-        .flights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(355px, 1fr)); gap: 20px; }
+        .flights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(355px, 100%), 1fr)); gap: 20px; }
         .flight-box {
             border: 1px solid var(--border-color); border-radius: 16px; padding: 18px;
             background: var(--card-bg); transition: 0.3s; display: flex;
@@ -530,7 +535,7 @@
             background: linear-gradient(90deg, var(--header-green-start) 0%, var(--primary-dark) 100%);
             color: var(--gold-bright); padding: 30px 5% 18px 5%; border-top: 3px solid var(--accent-gold); margin-top: auto;
         }
-        .footer-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; padding-bottom: 18px; border-bottom: 1px solid rgba(245, 220, 144, 0.2); }
+        .footer-grid { max-width: var(--maxw); margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; padding-bottom: 18px; border-bottom: 1px solid rgba(245, 220, 144, 0.2); }
         .footer-col h4 { color: #ffffff; margin-bottom: 10px; font-size: 15px; font-weight: 800; }
         .footer-col p, .footer-col a { color: var(--gold-bright); font-size: 12px; line-height: 1.9; text-decoration: none; display: block; opacity: 0.9; }
         .footer-col a:hover { opacity: 1; text-decoration: underline; }
@@ -545,14 +550,128 @@
         .toast-banner { position: fixed; top: 80px; left: 50%; transform: translateX(-50%); z-index: 3000; min-width: 300px; max-width: 90vw; }
         .btn-primary.btn-gold:hover { background: linear-gradient(135deg, var(--gold-bright), var(--accent-gold)); color: #002b1b; opacity: 0.92; }
         .btn-primary.btn-danger:hover { background: #b91c1c; color: #fff; }
+        .occ-ticker-text { text-overflow: ellipsis; }
+        @media print {
+            body:has(#manifestModal.active) .container { display: none !important; }
+            #manifestModal.active { position: static !important; display: block !important; background: none !important; backdrop-filter: none !important; padding: 0 !important; }
+            #manifestModal .modal-card { max-height: none !important; box-shadow: none !important; border-top: none !important; }
+            #manifestModal .close-modal { display: none !important; }
+        }
+        
         @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-        @media(max-width: 992px) {
-            .widget-body { grid-template-columns: 1fr; }
-            .fare-calendar-strip { grid-template-columns: repeat(4, 1fr); }
+        
+    
+        /* ================= التجاوب الكامل مع كل الشاشات ================= */
+        .input-box { min-width: 0; }
+        .input-box select, .input-box input, .input-box button { min-width: 0; width: 100%; }
+        .section-card > div[style*="grid"] > *, .modal-card [style*="grid-template-columns"] > * { min-width: 0; }
+        /* شاشات كبيرة جداً: توسيع الحاوية بدل ترك فراغات على الجانبين */
+        @media (min-width: 1600px) { :root { --maxw: 1480px; } }
+        @media (min-width: 2200px) { :root { --maxw: 1800px; } body { font-size: 112%; } }
+        @media (min-width: 3000px) { :root { --maxw: 2200px; } body { font-size: 125%; } }
+
+        .nav-links li { white-space: nowrap; }
+        @media (max-width: 1400px) { .nav-links { display: none; } }
+
+        /* لابتوب صغير / تابلت أفقي */
+        @media (max-width: 1180px) {
+            .widget-body { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+            .widget-body > .btn-primary { grid-column: 1 / -1; }
+        }
+
+        /* تابلت */
+        @media (max-width: 992px) {
+            .fare-calendar-strip { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 6px; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+            .fare-calendar-strip .cal-day-card { flex: 0 0 92px; scroll-snap-align: start; }
             .info-strips-grid { grid-template-columns: 1fr; }
+            .baggage-checkpoint-track { grid-template-columns: repeat(3, 1fr); }
+            #baggageTab > div[style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+            .section-card [style*="auto-fit"] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) !important; }
+            .section-heading { line-height: 1.5; }
+        }
+
+        /* موبايل كبير / تابلت عمودي */
+        @media (max-width: 768px) {
+            .occ-ticker-bar { font-size: 11px; padding: 5px 3%; }
+            .occ-ticker-label { font-size: 10px; padding: 2px 8px; }
+            .hero-section { padding: 28px 4% 76px 4%; min-height: 280px; }
+            .hero-badge { font-size: 10.5px; padding: 4px 10px; }
+            .widget-body { padding: 12px 14px 16px 14px; }
+            .trip-options-bar { padding: 10px 14px 0 14px; }
+            .w-tab { padding: 12px 14px; font-size: 12px; }
+            /* 16px يمنع الزوم التلقائي في iOS عند التركيز على الحقول */
+            input, select, textarea, .input-box select, .input-box input { font-size: 16px !important; }
+            .btn-primary, .btn-outline, .icon-circle-btn, .swap-icon-btn { min-height: 40px; }
+            .input-box select, .input-box input { min-height: 42px; }
+            table { min-width: 560px; }
+            .modal-backdrop { padding: 8px; }
+            .modal-card { padding: 16px; max-height: 96vh; max-height: 96dvh; }
+            .checkout-stepper { flex-wrap: wrap; }
+            .c-step { font-size: 11px; min-width: 30%; }
+            .pay-methods-tabs { flex-wrap: wrap; }
+            .pay-m-tab { min-width: 120px; }
+            .baggage-tag-card { flex-wrap: wrap; gap: 10px; }
+            .route-visual { padding: 8px 10px; gap: 6px; }
+            .flight-box { padding: 12px; }
+            .stats-container { grid-template-columns: repeat(2, 1fr); }
+            .skybot-window { width: min(340px, calc(100vw - 24px)); left: 12px; max-height: calc(100dvh - 100px); overflow-y: auto; }
+            .skybot-fab { left: 14px; bottom: 14px; }
+            .skybot-messages { height: min(230px, 32vh); }
+        }
+
+        /* موبايل */
+        @media (max-width: 600px) {
+            header { flex-wrap: wrap; gap: 8px; padding: 8px 3%; }
+            .header-right, .header-left { width: 100%; }
+            .header-left { justify-content: flex-start; }
+            .logo-area { font-size: 18px; }
+            .ai-search-box { width: 100%; order: 10; }
+            .notif-wrapper { position: static; }
+            .notif-dropdown { position: fixed; top: 64px; left: 8px; right: 8px; width: auto; }
+            .toast-banner { top: 10px; min-width: 0 !important; width: 92vw; }
+            .widget-body { grid-template-columns: 1fr; }
+            .widget-body > .swap-icon-btn { justify-self: center; order: 2; }
+            .widget-body > :nth-child(1) { order: 1; }
+            .widget-body > :nth-child(3) { order: 3; }
+            .widget-body > :nth-child(n+4) { order: 4; }
+            .widget-body > .btn-primary { order: 9; }
+            .modal-card [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+            #checkinResultArea [style*="grid-template-columns"] { grid-template-columns: 1fr 1fr !important; }
+            #adminTab [style*="repeat(3, 1fr)"] { grid-template-columns: 1fr 1fr !important; }
             .baggage-checkpoint-track { grid-template-columns: repeat(2, 1fr); }
-            .nav-links { display: none; }
-            #baggageTab > div { grid-template-columns: 1fr !important; }
+            .flight-track-steps .track-step { font-size: 10px; }
+            .legend-bar { gap: 8px; font-size: 10.5px; }
+            .flight-top { flex-wrap: wrap; gap: 6px; }
+            .city-node .city-name { font-size: 13px; }
+            .skybot-messages { height: min(200px, 30vh); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* موبايل صغير جداً */
+        @media (max-width: 380px) {
+            .seat-item { font-size: 10px; padding: 5px 0; }
+            .seat-item small { font-size: 7.5px; }
+            .cabin-grid { gap: 4px; grid-template-columns: 1fr 1fr 20px 1fr 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .stats-container { grid-template-columns: 1fr; }
+            .hero-title-area h1 { font-size: 21px; }
+        }
+
+        /* موبايل أفقي (ارتفاع قصير) */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .hero-section { min-height: 200px; padding-top: 16px; }
+            .modal-card { max-height: 98vh; max-height: 98dvh; }
+            .skybot-messages { height: 90px; }
+        }
+
+        /* مراعاة المساحات الآمنة (نوتش iPhone) */
+        @supports (padding: max(0px)) {
+            header, footer, .occ-ticker-bar { padding-left: max(3.5%, env(safe-area-inset-left)); padding-right: max(3.5%, env(safe-area-inset-right)); }
+            .skybot-fab { bottom: max(14px, env(safe-area-inset-bottom)); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
         }
     </style>
 </head>
@@ -600,7 +719,7 @@
             </button>
 
             <div class="ai-search-box">
-                <input type="text" id="aiSearchInput" placeholder="تذكرة، وجهة، أو حقيبة..." onkeypress="handleAiSearch(event)">
+                <input type="text" id="aiSearchInput" placeholder="تذكرة، وجهة، أو حقيبة..." onkeydown="handleAiSearch(event)">
                 <i class="fa-solid fa-magnifying-glass" onclick="triggerAiSearchBtn()"></i>
             </div>
 
@@ -709,12 +828,12 @@
 
                 <div class="input-box">
                     <label>تاريخ المغادرة</label>
-                    <input type="date" id="travelDateInput" value="2026-10-22" onchange="onDateInputChange()">
+                    <input type="date" id="travelDateInput" onchange="onDateInputChange()">
                 </div>
 
                 <div class="input-box" id="returnDateBox" style="opacity:0.4; pointer-events:none;">
                     <label>تاريخ العودة</label>
-                    <input type="date" id="returnDateInput" value="2026-10-29">
+                    <input type="date" id="returnDateInput">
                 </div>
 
                 <div class="input-box">
@@ -751,7 +870,7 @@
 
             <div class="section-header-row">
                 <div class="section-heading">
-                    <i class="fa-solid fa-plane-circle-check"></i> الرحلات المجدولة ومجسم الطائرة (<span id="activeDateLabel">2026-10-22</span>)
+                    <i class="fa-solid fa-plane-circle-check"></i> الرحلات المجدولة ومجسم الطائرة (<span id="activeDateLabel"></span>)
                 </div>
                 <div class="legend-bar">
                     <span class="legend-item"><span class="dot" style="background:#ddd6fe; border:1px solid #5b21b6;"></span> رجال أعمال (صف 1)</span>
@@ -791,7 +910,7 @@
 
                     <div style="background:var(--warning-bg); border:1px solid #fde68a; padding:12px; border-radius:8px; margin-bottom:15px; font-size:12px; color:#92400e;">
                         <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; font-weight:700;">
-                            <input type="checkbox" id="iataSafetyCheck" checked style="margin-top:3px; width:16px; height:16px; accent-color:var(--primary-green);">
+                            <input type="checkbox" id="iataSafetyCheck" style="margin-top:3px; width:16px; height:16px; accent-color:var(--primary-green);">
                             <span>أقر بأن حقائبي لا تحتوي على أي مواد خطرة أو بطاريات ليثيوم غير مصرح بها وفق لوائح الاتحاد الدولي للنقل الجوي (IATA).</span>
                         </label>
                     </div>
@@ -881,12 +1000,14 @@
 
                 <div>
                     <h4 style="margin-bottom:10px; color:var(--primary-green);">قائمة المسافرين المسجلين على قوائم الانتظار (FIFO)</h4>
+                    <div style="overflow-x:auto;">
                     <table>
                         <thead>
                             <tr><th>الأولوية</th><th>المسافر</th><th>الرحلة</th><th>الدرجة</th><th>وقت الطلب</th><th>إدارة</th></tr>
                         </thead>
                         <tbody id="waitlistTableBody"></tbody>
                     </table>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1243,9 +1364,9 @@
                 <h3 id="manifestModalTitle"><i class="fa-solid fa-clipboard-list"></i> كشف ركاب الطائرة وتموين الوجبات (Flight Manifest)</h3>
                 <button class="close-modal" onclick="document.getElementById('manifestModal').classList.remove('active')"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <div id="manifestContentBox"></div>
+            <div id="manifestContentBox" style="overflow-x:auto;"></div>
             <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:10px;">
-                <button class="btn-primary" onclick="window.print()"><i class="fa-solid fa-print"></i> طباعة الكشف لطاقم الطائرة</button>
+                <button class="btn-primary no-print" onclick="window.print()"><i class="fa-solid fa-print"></i> طباعة الكشف لطاقم الطائرة</button>
             </div>
         </div>
     </div>
@@ -1333,7 +1454,7 @@
             <span class="bot-chip" onclick="askSkyBot('استرداد التذكرة')">محفظة SkyWallet</span>
         </div>
         <div style="display:flex; border-top:1px solid var(--border-color); padding:6px;">
-            <input type="text" id="skybotInput" placeholder="اكتب سؤالك أو رقم الحقيبة..." style="flex:1; border:none; outline:none; padding:6px; background:transparent; color:var(--text-main); font-size:12px;" onkeypress="if(event.key==='Enter') sendSkyBotInput()">
+            <input type="text" id="skybotInput" placeholder="اكتب سؤالك أو رقم الحقيبة..." style="flex:1; border:none; outline:none; padding:6px; background:transparent; color:var(--text-main); font-size:12px;" onkeydown="if(event.key==='Enter') sendSkyBotInput()">
             <button class="btn-primary" style="padding:5px 10px; font-size:12px;" onclick="sendSkyBotInput()"><i class="fa-solid fa-paper-plane"></i></button>
         </div>
     </div>
@@ -1404,6 +1525,25 @@
 
         const ALL_SEAT_CODES = ['1A','1B','1C','1D', '11A','11B','11C','11D', '12A','12B','12C','12D'];
 
+        // تواريخ ديناميكية: لا نعتمد على تاريخ ثابت قد يصبح قديماً
+        const pad2 = n => String(n).padStart(2, '0');
+        const fmtDate = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+        const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+        const TODAY = new Date();
+        const TODAY_STR = fmtDate(TODAY);
+        const DEFAULT_TRAVEL_STR = fmtDate(addDays(TODAY, 1));
+        const DEFAULT_RETURN_STR = fmtDate(addDays(TODAY, 8));
+        const AR_DAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+        const DAY_BASE_PRICE = [165, 175, 175, 180, 170, 210, 195]; // حسب getDay(): الأحد ← السبت
+
+        // تعريب القيم الداخلية قبل عرضها للمستخدم
+        const STATUS_LABELS = { SCHEDULED: 'مجدولة', CONFIRMED: 'مؤكدة', CHECKED_IN: 'تم تسجيل الوصول', BOARDED: 'صعد للطائرة', CANCELLED: 'ملغاة', READY: 'جاهزة', IN_FLIGHT: 'في الجو', MAINTENANCE: 'في الصيانة' };
+        const CLASS_LABELS = { BUSINESS: 'رجال أعمال', EXIT: 'مخرج طوارئ', ECONOMY: 'سياحية' };
+        const MEAL_LABELS = { STANDARD: 'قياسية', SEAFOOD: 'مأكولات بحرية', VEGAN: 'نباتية', KIDS: 'أطفال' };
+        const EXTRAS_LABELS = { NONE: 'بدون إضافات', BAG15: 'حقيبة +15 كجم', LOUNGE: 'صالة VIP', ALL_VIP: 'شامل VIP' };
+        const WL_CLASS_LABELS = { ANY: 'أي مقعد متاح', ECONOMY: 'سياحية', BUSINESS: 'رجال أعمال' };
+        const lbl = (map, key) => map[key] || key;
+
         // 2. البيانات الافتراضية الشاملة للنظام (Initial State)
         const initialDatabase = {
             flights: [
@@ -1415,9 +1555,9 @@
                 { code: 'SK-715', origin: 'القاهرة', dest: 'اسطنبول', depTime: '05:00 م', arrTime: '07:15 م', duration: '2س 15د', ecoPrice: 195, gate: 'B6', terminal: 'T3', status: 'SCHEDULED', radarStep: 2, weather: 'لطيف 19°C' }
             ],
             bookings: [
-                { id: '101', pnr: 'SW-8821', flightCode: 'SK-201', date: '2026-10-22', passenger: 'محمد شريف كمال', passport: 'A99887711', email: 'client@gmail.com', seat: '1A', seatClass: 'BUSINESS', pricePaid: 440, meal: 'SEAFOOD', extras: 'ALL_VIP', status: 'CHECKED_IN', bagTag: 'BAG-101-DXB', rating: 5 },
-                { id: '102', pnr: 'SW-4410', flightCode: 'SK-201', date: '2026-10-22', passenger: 'سارة أحمد محمود', passport: 'E44552210', email: 'sara@mail.com', seat: '11B', seatClass: 'EXIT', pricePaid: 255, meal: 'STANDARD', extras: 'NONE', status: 'CONFIRMED', bagTag: 'BAG-102-DXB', rating: 0 },
-                { id: '103', pnr: 'SW-7732', flightCode: 'SK-305', date: '2026-10-22', passenger: 'محمود جادالله', passport: 'P33221199', email: 'client@gmail.com', seat: '12C', seatClass: 'ECONOMY', pricePaid: 185, meal: 'VEGAN', extras: 'BAG15', status: 'BOARDED', bagTag: 'BAG-103-RUH', rating: 0 }
+                { id: '101', pnr: 'SW-8821', flightCode: 'SK-201', date: DEFAULT_TRAVEL_STR, passenger: 'محمد شريف كمال', passport: 'A99887711', email: 'client@gmail.com', seat: '1A', seatClass: 'BUSINESS', pricePaid: 440, meal: 'SEAFOOD', extras: 'ALL_VIP', status: 'CHECKED_IN', bagTag: 'BAG-101-DXB', rating: 5 },
+                { id: '102', pnr: 'SW-4410', flightCode: 'SK-201', date: DEFAULT_TRAVEL_STR, passenger: 'سارة أحمد محمود', passport: 'E44552210', email: 'sara@mail.com', seat: '11B', seatClass: 'EXIT', pricePaid: 255, meal: 'STANDARD', extras: 'NONE', status: 'CONFIRMED', bagTag: 'BAG-102-DXB', rating: 0 },
+                { id: '103', pnr: 'SW-7732', flightCode: 'SK-305', date: DEFAULT_TRAVEL_STR, passenger: 'محمود جادالله', passport: 'P33221199', email: 'client@gmail.com', seat: '12C', seatClass: 'ECONOMY', pricePaid: 185, meal: 'VEGAN', extras: 'BAG15', status: 'BOARDED', bagTag: 'BAG-103-RUH', rating: 0 }
             ],
             baggage: [
                 { tag: 'BAG-101-DXB', ticketId: '101', passenger: 'محمد شريف كمال', flightCode: 'SK-201', route: 'القاهرة ← دبي', weight: '28 كجم (VIP)', step: 3, status: 'NORMAL', slaMinutes: 22, lastUpdate: 'تم التحميل في بطن الطائرة البوابة A4' },
@@ -1495,7 +1635,7 @@
         function formatPrice(usdAmount) {
             const curr = CURRENCIES[activeCurrency];
             const converted = Math.round(usdAmount * curr.rate);
-            return curr.symbol + converted.toLocaleString();
+            return curr.symbol + converted.toLocaleString('en-US');
         }
 
         function changeCurrency(newCurr) {
@@ -1520,6 +1660,11 @@
 
         // 5. التهيئة الأولية عند فتح الصفحة
         window.onload = function() {
+            const tIn = document.getElementById('travelDateInput');
+            const rIn = document.getElementById('returnDateInput');
+            tIn.min = TODAY_STR; tIn.value = DEFAULT_TRAVEL_STR;
+            rIn.min = TODAY_STR; rIn.value = DEFAULT_RETURN_STR;
+            document.getElementById('activeDateLabel').textContent = DEFAULT_TRAVEL_STR;
             renderHeaderAuth();
             renderNotifications();
             renderLowFareCalendar();
@@ -1584,7 +1729,9 @@
         }
 
         function renderNotifications() {
-            document.getElementById('notifBadgeCount').textContent = db.notifications.length;
+            const badge = document.getElementById('notifBadgeCount');
+            badge.textContent = db.notifications.length;
+            badge.style.display = db.notifications.length ? 'flex' : 'none';
             const container = document.getElementById('notifListContainer');
             if (db.notifications.length === 0) {
                 container.innerHTML = `<div class="notif-item" style="text-align:center; color:var(--text-muted);">لا توجد إشعارات جديدة</div>`;
@@ -1612,15 +1759,10 @@
         function renderLowFareCalendar() {
             const strip = document.getElementById('lowFareCalendarStrip');
             const activeDate = document.getElementById('travelDateInput').value;
-            const days = [
-                { name: 'الثلاثاء', date: '2026-10-20', price: 175 },
-                { name: 'الأربعاء', date: '2026-10-21', price: 180 },
-                { name: 'الخميس', date: '2026-10-22', price: 170 },
-                { name: 'الجمعة', date: '2026-10-23', price: 210 },
-                { name: 'السبت', date: '2026-10-24', price: 195 },
-                { name: 'الأحد', date: '2026-10-25', price: 165 },
-                { name: 'الإثنين', date: '2026-10-26', price: 175 }
-            ];
+            const days = Array.from({ length: 7 }, (_, i) => {
+                const d = addDays(TODAY, i + 1);
+                return { name: AR_DAYS[d.getDay()], date: fmtDate(d), price: DAY_BASE_PRICE[d.getDay()] };
+            });
             strip.innerHTML = days.map(d => `
                 <div class="cal-day-card ${d.date === activeDate ? 'active' : ''}" onclick="selectCalendarDate('${d.date}')">
                     <div class="d-name">${d.name}</div>
@@ -1636,7 +1778,13 @@
         }
 
         function onDateInputChange() {
-            const val = document.getElementById('travelDateInput').value;
+            const dateInput = document.getElementById('travelDateInput');
+            let val = dateInput.value;
+            if (!val || val < TODAY_STR) {
+                showToast(val ? 'لا يمكن الحجز في تاريخ سابق، تم ضبط التاريخ على أقرب موعد متاح.' : 'يرجى اختيار تاريخ المغادرة.', 'warning');
+                val = val ? TODAY_STR : DEFAULT_TRAVEL_STR;
+                dateInput.value = val;
+            }
             document.getElementById('activeDateLabel').textContent = val;
             clearSelectedSeats();
             renderLowFareCalendar();
@@ -1690,7 +1838,13 @@
 
             if (filtered.length === 0) {
                 filtered = db.flights;
-                showToast('لا توجد رحلة مباشرة مطابقة تماماً، تم عرض جميع رحلات الشبكة المتاحة.', 'warning');
+                const noMatchKey = orig + '|' + dest;
+                if (window._lastNoMatchKey !== noMatchKey) {
+                    window._lastNoMatchKey = noMatchKey;
+                    showToast('لا توجد رحلة مباشرة مطابقة تماماً، تم عرض جميع رحلات الشبكة المتاحة.', 'warning');
+                }
+            } else {
+                window._lastNoMatchKey = null;
             }
 
             container.innerHTML = filtered.map(f => {
@@ -1804,6 +1958,12 @@
                 list.push(seatCode);
             }
             searchFlights();
+            const fl = db.flights.find(x => x.code === flightCode);
+            if (fl) {
+                const fee = document.getElementById('carbonOffsetCheckbox').checked ? 2 : 0;
+                const d = getSeatDetails(seatCode, fl);
+                updateSpecBanner(flightCode, seatCode, d.label, d.pitch, d.price + fee);
+            }
         }
 
         // 10. نافذة الحجز والدفع الإلكتروني (3-Step Checkout)
@@ -1825,7 +1985,7 @@
             const inputsContainer = document.getElementById('multiPassengersInputsContainer');
             inputsContainer.innerHTML = activeCheckoutSeats.map((sCode, idx) => {
                 const defaultName = (idx === 0 && currentUser) ? currentUser.name : '';
-                const defaultPass = (idx === 0 && currentUser) ? (currentUser.passport || 'A99887711') : '';
+                const defaultPass = (idx === 0 && currentUser) ? (currentUser.passport || '') : '';
                 return `
                     <div style="display:grid; grid-template-columns: 90px 1fr 1fr; gap:8px; align-items:center; background:var(--surface-muted); padding:8px; border-radius:8px; border:1px solid var(--border-color);">
                         <span style="font-weight:900; font-size:12px; color:var(--primary-green);">مقعد ${sCode}</span>
@@ -1995,7 +2155,7 @@
             // 1) seat conflicts
             const taken = activeCheckoutSeats.filter(s => isSeatTaken(activeCheckoutFlight.code, payDate, s));
             if (taken.length) {
-                showToast('Seat(s) ' + taken.join(', ') + ' were just booked by someone else. No money was charged.', 'error');
+                showToast(`المقاعد (${taken.join('، ')}) تم حجزها للتو من مسافر آخر. لم يتم خصم أي مبلغ.`, 'error');
                 return;
             }
             // 2) payment method checks
@@ -2003,7 +2163,14 @@
                 const num = document.getElementById('cardNumberInput').value.replace(/\s/g, '');
                 const cvv = document.getElementById('cardCvvInput').value;
                 if (!/^\d{16}$/.test(num) || !/^\d{3,4}$/.test(cvv)) {
-                    showToast('Please enter a valid 16-digit card number and CVV (demo payment only).', 'error');
+                    showToast('يرجى إدخال رقم بطاقة صحيح من 16 رقماً ورمز CVV صحيح (دفع تجريبي).', 'error');
+                    return;
+                }
+                const expMatch = document.getElementById('cardExpiryInput').value.trim().match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
+                const expYear = expMatch ? 2000 + parseInt(expMatch[2]) : 0;
+                const nowD = new Date();
+                if (!expMatch || expYear < nowD.getFullYear() || (expYear === nowD.getFullYear() && parseInt(expMatch[1]) < nowD.getMonth() + 1)) {
+                    showToast('تاريخ انتهاء البطاقة غير صحيح أو منتهي. استخدم الصيغة MM/YY.', 'error');
                     return;
                 }
             }
@@ -2027,7 +2194,7 @@
 
             activeCheckoutSeats.forEach((seatCode, idx) => {
                 // فحص نهائي لمنع الحجز المزدوج
-                const alreadyBooked = db.bookings.some(b => b.flightCode === activeCheckoutFlight.code && b.seat === seatCode && b.status !== 'CANCELLED');
+                const alreadyBooked = isSeatTaken(activeCheckoutFlight.code, travelDate, seatCode);
                 if (alreadyBooked) {
                     showToast(`عذراً، المقعد ${seatCode} تم حجزه للتو!`, 'error');
                     return;
@@ -2147,10 +2314,10 @@
                                 <i class="fa-solid fa-ticket"></i> تذكرة #${b.id} (${b.pnr}) — ${b.passenger}
                             </div>
                             <div style="font-size:12.5px; margin:4px 0;">
-                                الرحلة <strong>${b.flightCode}</strong> (${flight.origin} ← ${flight.dest}) | التاريخ: ${b.date} | المقعد: <strong>${b.seat}</strong> (${b.seatClass})
+                                الرحلة <strong>${b.flightCode}</strong> (${flight.origin} ← ${flight.dest}) | التاريخ: ${b.date} | المقعد: <strong>${b.seat}</strong> (${lbl(CLASS_LABELS, b.seatClass)})
                             </div>
                             <div style="font-size:11.5px; color:var(--text-muted);">
-                                المدفوع: <strong>${formatPrice(b.pricePaid)}</strong> | الوجبة: ${b.meal} | الحقيبة: <code>${b.bagTag}</code> | الحالة: <strong>${b.status}</strong>
+                                المدفوع: <strong>${formatPrice(b.pricePaid)}</strong> | الوجبة: ${lbl(MEAL_LABELS, b.meal)} | الحقيبة: <code>${b.bagTag}</code> | الحالة: <strong>${lbl(STATUS_LABELS, b.status)}</strong>
                             </div>
                         </div>
                         <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -2176,13 +2343,14 @@
 
             const canceled = db.bookings[idx];
             if (!currentUser || (currentUser.role !== 'STAFF' && canceled.email !== currentUser.email)) {
-                showToast('You can only cancel your own tickets.', 'error');
+                showToast('يمكنك إلغاء تذاكرك الخاصة فقط.', 'error');
                 return;
             }
             if (canceled.status === 'BOARDED') {
-                showToast('A boarded ticket cannot be cancelled.', 'error');
+                showToast('لا يمكن إلغاء تذكرة تم الصعود بها للطائرة.', 'error');
                 return;
             }
+            if (!confirm('هل أنت متأكد من إلغاء التذكرة #' + ticketId + '؟ سيتم استرداد المبلغ إلى محفظة SkyWallet.')) return;
             db.bookings.splice(idx, 1);
 
             // إزالة الحقيبة المرتبطة
@@ -2318,12 +2486,12 @@
         function confirmReschedule() {
             const b = db.bookings.find(x => x.id === activeRescheduleBookingId);
             if (!b) return;
-            if (b.status === 'BOARDED') { showToast('A boarded ticket cannot be changed.', 'error'); return; }
+            if (b.status === 'BOARDED') { showToast('لا يمكن تعديل تذكرة تم الصعود بها للطائرة.', 'error'); return; }
 
             const targetFlightCode = document.getElementById('rescheduleFlightSelect').value;
             const targetSeat = document.getElementById('rescheduleSeatSelect').value;
-            if (!targetSeat) { showToast('No free seat on that flight.', 'error'); return; }
-            if (isSeatTaken(targetFlightCode, b.date, targetSeat, b.id)) { showToast('That seat is already taken.', 'error'); return; }
+            if (!targetSeat) { showToast('لا توجد مقاعد متاحة على هذه الرحلة.', 'error'); return; }
+            if (isSeatTaken(targetFlightCode, b.date, targetSeat, b.id)) { showToast('هذا المقعد محجوز بالفعل، اختر مقعداً آخر.', 'error'); return; }
 
             const oldFlight = db.flights.find(f => f.code === b.flightCode);
             const flight = db.flights.find(f => f.code === targetFlightCode);
@@ -2334,7 +2502,7 @@
 
             if (diff > 0) {
                 if (!owner || owner.wallet < diff) {
-                    showToast('Not enough SkyWallet balance to pay the difference.', 'error');
+                    showToast('رصيد SkyWallet غير كافٍ لسداد فرق السعر.', 'error');
                     return;   // nothing is changed
                 }
                 owner.wallet -= diff;
@@ -2376,7 +2544,7 @@
                 return;
             }
 
-            const b = q && db.bookings.find(x => (x.id === q || x.pnr.toUpperCase() === q || x.passenger.toUpperCase().includes(q)) && (currentUser.role === 'STAFF' || x.email === currentUser.email));
+            const b = q && db.bookings.find(x => (x.id === q || x.pnr.toUpperCase() === q || x.passenger.toUpperCase().includes(q)) && (currentUser && (currentUser.role === 'STAFF' || x.email === currentUser.email)));
             if (!b) {
                 resArea.innerHTML = `<div style="padding:18px; background:var(--danger-bg); color:var(--danger); border-radius:10px; font-weight:800;">لم يتم العثور على تذكرة بهذا الرقم! جرب رقم 101 أو SW-8821.</div>`;
                 return;
@@ -2396,7 +2564,7 @@
                             <h3 style="color:var(--primary-green); font-weight:900;"><i class="fa-solid fa-plane-departure"></i> بطاقة صعود الطائرة (Boarding Pass)</h3>
                             <small style="color:var(--text-muted);">SkyWay Airlines — نموذج تجريبي</small>
                         </div>
-                        <span class="status-badge status-scheduled">${b.status}</span>
+                        <span class="status-badge status-scheduled">${lbl(STATUS_LABELS, b.status)}</span>
                     </div>
 
                     <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; font-size:12.5px; margin-bottom:14px;">
@@ -2562,11 +2730,18 @@
                     <td><span class="status-badge status-full">الأولوية #${i + 1}</span></td>
                     <td><strong>${w.name}</strong><br><small>${w.phone}</small></td>
                     <td>${w.flightCode}</td>
-                    <td>${w.classPref}</td>
+                    <td>${lbl(WL_CLASS_LABELS, w.classPref)}</td>
                     <td>${w.time}</td>
                     <td><button class="btn-outline" style="color:var(--danger); border-color:var(--danger);" onclick="removeWaitlistItem('${w.id}')">حذف</button></td>
                 </tr>
             `).join('');
+        }
+
+        function genWaitId() {
+            let id;
+            do { id = 'WL-' + Math.floor(100 + Math.random() * 9000); }
+            while (db.waitlist.some(w => w.id === id));
+            return id;
         }
 
         function addToWaitlist() {
@@ -2581,7 +2756,7 @@
             }
 
             db.waitlist.push({
-                id: 'WL-' + Math.floor(100 + Math.random() * 899),
+                id: genWaitId(),
                 name,
                 phone,
                 flightCode,
@@ -2658,30 +2833,33 @@
         function handleCustomerLogin() {
             const email = document.getElementById('loginEmail').value.trim();
             const pw = document.getElementById('loginPassword').value;
-            const user = db.users.find(u => (u.email === email || u.phone === email) && u.password === pw);
-            if (!user) { showToast('Wrong email/phone or password.', 'error'); return; }
+            const idf = email.toLowerCase();
+            const user = db.users.find(u => (u.email.toLowerCase() === idf || u.phone === email) && u.password === pw);
+            if (!user) { showToast('البريد الإلكتروني / رقم الجوال أو كلمة المرور غير صحيحة.', 'error'); return; }
             currentUser = user;
             document.getElementById('staffTabBtn').style.display = 'none';
             saveDB();
             renderHeaderAuth();
             renderMyTrips();
             closeAuthModal();
+            if (document.getElementById('adminTab').classList.contains('active')) switchTab('searchTab');
             showToast(`مرحباً بعودتك ${currentUser.name}!`, 'success');
         }
 
         function handleRegister() {
             const name = esc(document.getElementById('regName').value.trim());
-            const email = document.getElementById('regEmail').value.trim();
-            const passport = document.getElementById('regPassport').value.trim();
-            const phone = document.getElementById('regPhone').value.trim();
+            const email = document.getElementById('regEmail').value.trim().toLowerCase();
+            const passport = esc(document.getElementById('regPassport').value.trim());
+            const phone = esc(document.getElementById('regPhone').value.trim());
 
             if (!name || !email || !passport || !phone || !document.getElementById('regPassword').value) {
                 showToast('يرجى إكمال البيانات الأساسية لإنشاء الحساب!', 'error');
                 return;
             }
 
-            if (db.users.some(u => u.email === email)) { showToast('This email is already registered.', 'error'); return; }
-            const newUser = { name, email, password: document.getElementById('regPassword').value, passport: passport || 'A123456', phone, miles: 1500, wallet: 50, role: 'CUSTOMER' };
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('صيغة البريد الإلكتروني غير صحيحة.', 'error'); return; }
+            if (db.users.some(u => u.email.toLowerCase() === email)) { showToast('هذا البريد الإلكتروني مسجّل بالفعل.', 'error'); return; }
+            const newUser = { name, email, password: document.getElementById('regPassword').value, passport, phone, miles: 1500, wallet: 50, role: 'CUSTOMER' };
             db.users.push(newUser);
             currentUser = newUser;
             saveDB();
@@ -2694,8 +2872,8 @@
             const email = document.getElementById('staffEmailInput').value.trim();
             const pass = document.getElementById('staffPasswordInput').value.trim();
 
-            if (email === 'admin@skyway.com' && pass === 'admin123') {
-                currentUser = { name: 'ضابط العمليات الجوية', email, role: 'STAFF', wallet: 0, miles: 0 };
+            if (email.toLowerCase() === 'admin@skyway.com' && pass === 'admin123') {
+                currentUser = { name: 'ضابط العمليات الجوية', email: 'admin@skyway.com', role: 'STAFF', wallet: 0, miles: 0 };
                 saveDB();
                 renderHeaderAuth();
                 document.getElementById('staffTabBtn').style.display = 'flex';
@@ -2742,7 +2920,7 @@
                     <td>${ac.hours}</td>
                     <td>${ac.tires}</td>
                     <td><strong>${ac.fuel}</strong></td>
-                    <td><span class="status-badge ${ac.status === 'MAINTENANCE' ? 'status-full' : 'status-scheduled'}">${ac.status}</span></td>
+                    <td><span class="status-badge ${ac.status === 'MAINTENANCE' ? 'status-full' : 'status-scheduled'}">${lbl(STATUS_LABELS, ac.status)}</span></td>
                     <td>
                         <button class="btn-outline" onclick="cycleFleetStatus(${idx})">تبديل الجاهزية / فحص</button>
                     </td>
@@ -2795,10 +2973,10 @@
                     <td><strong>#${b.id}</strong> (${b.pnr})<br><small>${b.date}</small></td>
                     <td>${b.passenger}</td>
                     <td>${b.flightCode}</td>
-                    <td><strong>${b.seat}</strong> (${b.seatClass})</td>
-                    <td>${b.meal} | ${b.extras}</td>
+                    <td><strong>${b.seat}</strong> (${lbl(CLASS_LABELS, b.seatClass)})</td>
+                    <td>${lbl(MEAL_LABELS, b.meal)} | ${lbl(EXTRAS_LABELS, b.extras)}</td>
                     <td>${formatPrice(b.pricePaid)}</td>
-                    <td><span class="status-badge status-scheduled">${b.status}</span></td>
+                    <td><span class="status-badge status-scheduled">${lbl(STATUS_LABELS, b.status)}</span></td>
                     <td>
                         <button class="btn-outline" style="color:var(--danger); border-color:var(--danger);" onclick="cancelTicketAndRefund('${b.id}')">إلغاء وترقية الانتظار</button>
                     </td>
@@ -2814,6 +2992,16 @@
             if (!b) {
                 msgBox.style.color = 'var(--danger)';
                 msgBox.textContent = '❌ التذكرة غير موجودة في النظام!';
+                return;
+            }
+            if (b.status === 'BOARDED') {
+                msgBox.style.color = 'var(--warning)';
+                msgBox.textContent = `⚠️ المسافر (${b.passenger}) تم تأكيد صعوده مسبقاً.`;
+                return;
+            }
+            if (b.status !== 'CHECKED_IN') {
+                msgBox.style.color = 'var(--danger)';
+                msgBox.textContent = `❌ لا يمكن الصعود قبل إتمام تسجيل الوصول (Check-in) للمسافر (${b.passenger}).`;
                 return;
             }
             b.status = 'BOARDED';
@@ -2833,19 +3021,26 @@
         }
 
         function createNewFlight() {
-            const code = document.getElementById('newFCode').value.trim().toUpperCase() || 'SK-299';
-            const origin = document.getElementById('newFOrigin').value.trim() || 'القاهرة';
-            const dest = document.getElementById('newFDest').value.trim() || 'الرياض';
-            const depTime = document.getElementById('newFTime').value.trim() || '05:00 م';
-            const ecoPrice = parseInt(document.getElementById('newFEco').value) || 200;
+            const code = document.getElementById('newFCode').value.trim().toUpperCase();
+            const origin = esc(document.getElementById('newFOrigin').value.trim());
+            const dest = esc(document.getElementById('newFDest').value.trim());
+            const depTime = esc(document.getElementById('newFTime').value.trim());
+            const ecoPrice = parseInt(document.getElementById('newFEco').value);
+
+            if (!/^[A-Z0-9-]{2,10}$/.test(code)) { showToast('كود الرحلة مطلوب (حروف إنجليزية وأرقام وشرطة فقط) مثل SK-209.', 'error'); return; }
+            if (!origin || !dest || !depTime) { showToast('يرجى إدخال مدينة المغادرة والوصول وموعد الإقلاع.', 'error'); return; }
+            if (origin === dest) { showToast('مدينة المغادرة والوصول لا يمكن أن تكونا نفس المدينة.', 'error'); return; }
+            if (!ecoPrice || ecoPrice <= 0) { showToast('يرجى إدخال سعر صحيح أكبر من صفر.', 'error'); return; }
+            if (db.flights.some(f => f.code === code)) { showToast(`كود الرحلة ${code} موجود بالفعل، اختر كوداً آخر.`, 'error'); return; }
 
             db.flights.push({
-                code, origin, dest, depTime, arrTime: '08:00 م', duration: '3س 00د',
+                code, origin, dest, depTime, arrTime: 'يُعلن لاحقاً', duration: '—',
                 ecoPrice, gate: 'B4', terminal: 'T2', status: 'SCHEDULED', radarStep: 0, weather: 'صافي 27°C'
             });
             saveDB();
             searchFlights();
             renderAdminPortal();
+            renderWaitlistSection();
             showToast(`تمت إضافة وجدولة الرحلة الجديدة ${code} (${origin} ← ${dest}) بنجاح!`, 'success');
         }
 
@@ -2896,10 +3091,10 @@
                                     <td>#${b.id} (${b.pnr})</td>
                                     <td><strong>${b.passenger}</strong></td>
                                     <td>${b.passport}</td>
-                                    <td>${b.seat} (${b.seatClass})</td>
-                                    <td>${b.meal}</td>
+                                    <td>${b.seat} (${lbl(CLASS_LABELS, b.seatClass)})</td>
+                                    <td>${lbl(MEAL_LABELS, b.meal)}</td>
                                     <td>${b.bagTag}</td>
-                                    <td>${b.status}</td>
+                                    <td>${lbl(STATUS_LABELS, b.status)}</td>
                                 </tr>
                             `).join('')}
                         </tbody>
@@ -2910,22 +3105,32 @@
         }
 
         function exportBookingsToCSV() {
-            let csv = "\uFEFFرقم التذكرة,PNR,المسافر,الرحلة,التاريخ,المقعد,الدرجة,المدفوع,الحقيبة,الحالة\n";
-            db.bookings.forEach(b => {
-                csv += `${b.id},${b.pnr},${b.passenger},${b.flightCode},${b.date},${b.seat},${b.seatClass},${b.pricePaid},${b.bagTag},${b.status}\n`;
-            });
+            const unesc = s => String(s).replace(/&(amp|lt|gt|quot|#39);/g, m => ({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'"}[m]));
+            // اقتباس كل خلية + حماية من حقن المعادلات في Excel
+            const cell = v => {
+                let s = unesc(v == null ? '' : v);
+                if (/^[=+\-@]/.test(s)) s = "'" + s;
+                return '"' + s.replace(/"/g, '""') + '"';
+            };
+            const rows = [['رقم التذكرة', 'PNR', 'المسافر', 'الرحلة', 'التاريخ', 'المقعد', 'الدرجة', 'المدفوع (USD)', 'الحقيبة', 'الحالة']];
+            db.bookings.forEach(b => rows.push([b.id, b.pnr, b.passenger, b.flightCode, b.date, b.seat, lbl(CLASS_LABELS, b.seatClass), b.pricePaid, b.bagTag, lbl(STATUS_LABELS, b.status)]));
+            const csv = "\uFEFF" + rows.map(r => r.map(cell).join(',')).join('\r\n');
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
             a.download = 'SkyWay_Flight_Report.csv';
+            document.body.appendChild(a);
             a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
 
         function resetDemoDatabase() {
             if (!currentUser || currentUser.role !== 'STAFF') return;
             if (confirm('هل تريد إعادة ضبط جميع بيانات النظام للوضع الافتراضي؟')) {
                 localStorage.removeItem('skyway_full_db_v2');
+                localStorage.removeItem('skyway_current_user');
                 db = JSON.parse(JSON.stringify(initialDatabase));
                 currentUser = db.users[0];
                 saveDB();
@@ -2958,7 +3163,7 @@
             }
 
             switchTab('searchTab');
-            showToast(`تم البحث عن "${q}" في جدول الرحلات.`, 'success');
+            showToast(`تم البحث عن "${esc(q)}" في جدول الرحلات.`, 'success');
         }
 
         function toggleSkyBot() {
@@ -2983,7 +3188,8 @@
             if (text.includes('حقيب') || text.includes('BAG')) {
                 reply = 'لتتبع حقيبتك، افتح تبويب "محاكي تتبع الأمتعة" وأدخل الكود مثل BAG-101-DXB لمعرفة موقعها ومؤشر SLA الزمني.';
             } else if (text.includes('أرخص') || text.includes('سعر')) {
-                reply = 'أرخص رحلة حالياً هي SK-502 (جدة ← القاهرة) بسعر يبدأ من $170 في الدرجة السياحية.';
+                const cheapest = db.flights.reduce((a, f) => (f.ecoPrice < a.ecoPrice ? f : a), db.flights[0]);
+                reply = `أرخص رحلة حالياً هي ${cheapest.code} (${cheapest.origin} ← ${cheapest.dest}) بسعر يبدأ من ${formatPrice(cheapest.ecoPrice)} في الدرجة السياحية.`;
             } else if (text.includes('لندن') || text.includes('ترانزيت')) {
                 reply = 'رحلة لندن SK-410 تقلع الساعة 08:00 ص من الرياض على طائرة Boeing 777، وتحتاج لتصريح UK ETA الإلكتروني.';
             } else if (text.includes('استرداد') || text.includes('محفظ')) {
