@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#005c3d">
+    <meta name="theme-color" content="#5fb3e8">
     <title>سكاي واي إيرلاينز | SkyWay Airlines - المنصة الرسمية المتكاملة</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -11,16 +11,16 @@
     <style>
         :root {
             --maxw: 1240px;
-            --header-green-start: #005c3d;
-            --header-green-end: #007c53;
-            --primary-dark: #003d28;
-            --primary-green: #006845;
-            --primary-light: #e6f4ea;
-            --gold-bright: #f5dc90;
-            --accent-gold: #d4af37;
-            --accent-gold-dark: #b59024;
-            --accent-gold-light: #fdf9ed;
-            --bg-color: #f2f6f5;
+            --header-green-start: #5fb3e8;
+            --header-green-end: #89cff0;
+            --primary-dark: #2b7fb8;
+            --primary-green: #2f93d0;
+            --primary-light: #e8f5fd;
+            --gold-bright: #ffffff;
+            --accent-gold: #89cff0;
+            --accent-gold-dark: #2f7fb0;
+            --accent-gold-light: #f0f9ff;
+            --bg-color: #f3f9fd;
             --card-bg: #ffffff;
             --surface-muted: #f8fafc;
             --border-color: #e2e8f0;
@@ -40,14 +40,14 @@
         }
 
         body.dark-mode {
-            --bg-color: #07120e;
-            --card-bg: #0e1f18;
-            --surface-muted: #132a21;
-            --border-color: #1e3f32;
+            --bg-color: #0a1a2a;
+            --card-bg: #10263a;
+            --surface-muted: #163149;
+            --border-color: #24476a;
             --text-main: #f1f5f9;
             --text-muted: #94a3b8;
-            --primary-light: #143527;
-            --accent-gold-light: #231f10;
+            --primary-light: #17324c;
+            --accent-gold-light: #14293d;
             --business-bg: #2e1065;
             --exit-bg: #0c4a6e;
             --success-bg: #064e3b;
@@ -83,7 +83,7 @@
         }
         .occ-ticker-label {
             background: var(--gold-bright);
-            color: #002b1b;
+            color: #0b3a5a;
             padding: 2px 10px;
             border-radius: 12px;
             white-space: nowrap;
@@ -109,7 +109,7 @@
             top: 0;
             z-index: 1000;
             border-bottom: 2px solid var(--accent-gold);
-            box-shadow: 0 4px 20px rgba(0, 66, 43, 0.3);
+            box-shadow: 0 4px 20px rgba(47,147,208,0.3);
         }
 
         .header-right { display: flex; align-items: center; gap: 16px; }
@@ -129,13 +129,13 @@
             transition: 0.25s; display: flex; align-items: center; gap: 5px;
         }
         .nav-links li:hover, .nav-links li.active-nav {
-            background: rgba(212, 175, 55, 0.22); color: #ffffff;
+            background: rgba(255,255,255,0.25); color: #ffffff;
         }
 
         .header-left { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 
         .currency-select, .icon-circle-btn {
-            background: rgba(0, 40, 26, 0.55);
+            background: rgba(255,255,255,0.22);
             color: var(--gold-bright);
             border: 1px solid var(--accent-gold);
             padding: 5px 10px;
@@ -146,13 +146,13 @@
             cursor: pointer;
             transition: 0.25s;
         }
-        .currency-select option { background: #003d28; color: var(--gold-bright); }
+        .currency-select option { background: #2b7fb8; color: var(--gold-bright); }
         .icon-circle-btn { width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding: 0; font-size: 13.5px; position: relative; }
-        .icon-circle-btn:hover { background: var(--accent-gold); color: #002b1b; }
+        .icon-circle-btn:hover { background: var(--accent-gold); color: #0b3a5a; }
 
         .ai-search-box {
             display: flex; align-items: center;
-            background: rgba(0, 40, 26, 0.5);
+            background: rgba(255,255,255,0.22);
             border: 1px solid var(--accent-gold);
             border-radius: 25px; padding: 4px 12px; gap: 6px; width: 185px;
         }
@@ -160,7 +160,7 @@
             background: transparent; border: none; color: var(--gold-bright);
             font-size: 12px; outline: none; width: 100%; text-align: right; font-weight: 600;
         }
-        .ai-search-box input::placeholder { color: rgba(245, 220, 144, 0.72); }
+        .ai-search-box input::placeholder { color: rgba(255,255,255,0.72); }
         .ai-search-box i { color: var(--gold-bright); font-size: 13px; cursor: pointer; }
 
         .notif-wrapper { position: relative; }
@@ -189,17 +189,17 @@
 
         .auth-btn {
             background: linear-gradient(135deg, var(--gold-bright), var(--accent-gold));
-            color: #002b1b; border: none; padding: 6px 14px; border-radius: 25px;
+            color: #0b3a5a; border: none; padding: 6px 14px; border-radius: 25px;
             font-weight: 800; font-size: 12px; cursor: pointer;
             display: flex; align-items: center; gap: 6px; transition: 0.3s;
         }
         .user-pill {
             display: flex; align-items: center; gap: 6px;
-            background: rgba(0, 40, 26, 0.6); border: 1px solid var(--accent-gold);
+            background: rgba(255,255,255,0.22); border: 1px solid var(--accent-gold);
             padding: 4px 10px; border-radius: 25px; color: var(--gold-bright);
             font-size: 12px; font-weight: 700; cursor: pointer;
         }
-        .miles-badge { background: var(--accent-gold); color: #002e1e; padding: 2px 7px; border-radius: 10px; font-size: 10px; font-weight: 900; }
+        .miles-badge { background: var(--accent-gold); color: #0b3a5a; padding: 2px 7px; border-radius: 10px; font-size: 10px; font-weight: 900; }
         .wallet-badge { background: #10b981; color: #fff; padding: 2px 7px; border-radius: 10px; font-size: 10px; font-weight: 900; }
         .staff-badge { background: var(--danger); color: #ffffff; padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: 900; }
 
@@ -211,7 +211,7 @@
         }
         .hero-overlay {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(180deg, rgba(0, 45, 28, 0.25) 0%, rgba(0, 58, 37, 0.92) 100%); z-index: 1;
+            background: linear-gradient(180deg, rgba(40,120,180,0.2) 0%, rgba(30,100,160,0.85) 100%); z-index: 1;
         }
         .hero-title-area {
             position: relative; z-index: 2; color: var(--white); max-width: var(--maxw);
@@ -221,7 +221,7 @@
         .hero-title-area h1 { font-size: clamp(22px, 4.2vw, 35px); font-weight: 900; color: var(--gold-bright); line-height: 1.2; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
         .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; }
         .hero-badge {
-            background: rgba(0, 70, 46, 0.7); backdrop-filter: blur(6px);
+            background: rgba(255,255,255,0.2); backdrop-filter: blur(6px);
             border: 1px solid var(--accent-gold); color: var(--gold-bright);
             padding: 5px 13px; border-radius: 25px; font-size: 11.5px; font-weight: 700;
         }
@@ -280,8 +280,8 @@
             cursor: pointer; transition: 0.25s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
         }
         .btn-primary:hover { background: var(--primary-dark); }
-        .btn-gold { background: linear-gradient(135deg, var(--gold-bright), var(--accent-gold)); color: #002b1b; }
-        .btn-gold:hover { opacity: 0.92; color: #002b1b; }
+        .btn-gold { background: linear-gradient(135deg, var(--gold-bright), var(--accent-gold)); color: #0b3a5a; }
+        .btn-gold:hover { opacity: 0.92; color: #0b3a5a; }
         .btn-danger { background: var(--danger); color: #fff; }
         .btn-outline {
             background: transparent; border: 1.5px solid var(--primary-green); color: var(--primary-green);
@@ -354,7 +354,7 @@
             background: var(--card-bg); transition: 0.3s; display: flex;
             flex-direction: column; justify-content: space-between; position: relative;
         }
-        .flight-box:hover { border-color: var(--accent-gold); box-shadow: 0 10px 28px rgba(0,104,69,0.1); }
+        .flight-box:hover { border-color: var(--accent-gold); box-shadow: 0 10px 28px rgba(47,147,208,0.14); }
 
         .flight-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
         .flight-code { font-size: 14.5px; font-weight: 900; color: var(--primary-dark); background: var(--primary-light); padding: 3px 10px; border-radius: 6px; }
@@ -412,7 +412,7 @@
         .seat-item.avail-exit:hover { background: var(--exit-blue); color: #fff; }
         .seat-item.avail-eco { background: var(--primary-light); color: var(--success); border: 1.5px solid #86efac; }
         .seat-item.avail-eco:hover { background: var(--success); color: #fff; }
-        .seat-item.selected-seat { background: var(--accent-gold) !important; color: #002b1b !important; border: 2px solid #002b1b !important; transform: scale(1.04); }
+        .seat-item.selected-seat { background: var(--accent-gold) !important; color: #0b3a5a !important; border: 2px solid #0b3a5a !important; transform: scale(1.04); }
         .seat-item.booked { background: #fee2e2; color: var(--danger); border: 1px solid #fca5a5; cursor: not-allowed; opacity: 0.65; }
 
         /* محاكي تتبع الأمتعة (Airport Baggage Tracking Simulator) */
@@ -458,7 +458,7 @@
         /* النوافذ المنبثقة وبوابة الدفع */
         .modal-backdrop {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 28, 18, 0.76); backdrop-filter: blur(5px);
+            background: rgba(8,30,50,0.7); backdrop-filter: blur(5px);
             z-index: 2000; display: none; align-items: center; justify-content: center; padding: 15px;
         }
         .modal-backdrop.active { display: flex; }
@@ -481,7 +481,7 @@
         }
 
         .credit-card-visual {
-            background: linear-gradient(135deg, #00422b 0%, #0d1f18 100%);
+            background: linear-gradient(135deg, #2b7fb8 0%, #0f3a5c 100%);
             color: var(--gold-bright); border-radius: 14px; padding: 18px;
             margin-bottom: 14px; border: 1px solid var(--accent-gold); direction: ltr; text-align: left;
         }
@@ -535,7 +535,7 @@
             background: linear-gradient(90deg, var(--header-green-start) 0%, var(--primary-dark) 100%);
             color: var(--gold-bright); padding: 30px 5% 18px 5%; border-top: 3px solid var(--accent-gold); margin-top: auto;
         }
-        .footer-grid { max-width: var(--maxw); margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; padding-bottom: 18px; border-bottom: 1px solid rgba(245, 220, 144, 0.2); }
+        .footer-grid { max-width: var(--maxw); margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.2); }
         .footer-col h4 { color: #ffffff; margin-bottom: 10px; font-size: 15px; font-weight: 800; }
         .footer-col p, .footer-col a { color: var(--gold-bright); font-size: 12px; line-height: 1.9; text-decoration: none; display: block; opacity: 0.9; }
         .footer-col a:hover { opacity: 1; text-decoration: underline; }
@@ -548,7 +548,7 @@
         }
 
         .toast-banner { position: fixed; top: 80px; left: 50%; transform: translateX(-50%); z-index: 3000; min-width: 300px; max-width: 90vw; }
-        .btn-primary.btn-gold:hover { background: linear-gradient(135deg, var(--gold-bright), var(--accent-gold)); color: #002b1b; opacity: 0.92; }
+        .btn-primary.btn-gold:hover { background: linear-gradient(135deg, var(--gold-bright), var(--accent-gold)); color: #0b3a5a; opacity: 0.92; }
         .btn-primary.btn-danger:hover { background: #b91c1c; color: #fff; }
         .occ-ticker-text { text-overflow: ellipsis; }
         @media print {
@@ -673,6 +673,16 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
         }
+    
+        /* ===== هوية بيبي بلو وأبيض ===== */
+        header { border-bottom: 2px solid #ffffff; }
+        header .logo-area, header .nav-links li, .currency-select, .icon-circle-btn, .ai-search-box input, .user-pill { text-shadow: 0 1px 3px rgba(20,80,130,0.35); }
+        .logo-area, .logo-area span, .logo-area i { color: #ffffff !important; }
+        .currency-select, .icon-circle-btn, .ai-search-box, .user-pill { border-color: #ffffff; color: #ffffff; }
+        .icon-circle-btn:hover { background: #ffffff; color: #2f93d0; text-shadow: none; }
+        .auth-btn { border: 1px solid #ffffff; }
+        .hero-title-area h1 { color: #ffffff; }
+        footer { border-top-color: #ffffff; }
     </style>
 </head>
 <body>
@@ -875,7 +885,7 @@
                 <div class="legend-bar">
                     <span class="legend-item"><span class="dot" style="background:#ddd6fe; border:1px solid #5b21b6;"></span> رجال أعمال (صف 1)</span>
                     <span class="legend-item"><span class="dot" style="background:#e0f2fe; border:1px solid #0369a1;"></span> مخرج طوارئ (صف 11)</span>
-                    <span class="legend-item"><span class="dot" style="background:#e6f4ea; border:1px solid #16a34a;"></span> سياحية (صف 12)</span>
+                    <span class="legend-item"><span class="dot" style="background:#e8f5fd; border:1px solid #16a34a;"></span> سياحية (صف 12)</span>
                     <span class="legend-item"><span class="dot" style="background:#fee2e2; border:1px solid #dc2626;"></span> محجوز</span>
                 </div>
             </div>
